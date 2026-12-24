@@ -60,9 +60,10 @@ effort=$(j '.effort.level')
 status=""
 [ -n "$effort" ] && status="${DIM}● ${effort}${RST}"
 
-# logged-in account — not in stdin JSON; read from ~/.claude.json
+# logged-in account — not in stdin JSON; read from .claude.json, which lives in
+# $CLAUDE_CONFIG_DIR when set (e.g. Orca account profiles), else in $HOME
 # displayName = account profile name; fall back to email local-part
-acct=$(jq -r '.oauthAccount.displayName // .oauthAccount.emailAddress // empty' "$HOME/.claude.json" 2>/dev/null)
+acct=$(jq -r '.oauthAccount.displayName // .oauthAccount.emailAddress // empty' "${CLAUDE_CONFIG_DIR:-$HOME}/.claude.json" 2>/dev/null)
 acct=${acct%@*}                              # if email fallback, keep local part only
 
 line1="${BLUE}${model}${RST}"

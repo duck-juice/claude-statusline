@@ -46,7 +46,7 @@ bash claude-statusline/install.sh
 | 📁 Directory (green) + `(branch*)` | basename + `git` | `*` = uncommitted changes |
 | 📝 Context | `context_window.used_percentage` + `current_usage` | `11.7% · 117.4k tokens` |
 | ● Effort | `effort.level` | hidden when there is no effort level |
-| 👤 Account | `oauthAccount.displayName` in `~/.claude.json` | not in the stdin JSON, so it is read from the file; falls back to the part of your email before `@` |
+| 👤 Account | `oauthAccount.displayName` in `~/.claude.json` (`$CLAUDE_CONFIG_DIR/.claude.json` if set) | not in the stdin JSON, so it is read from the file; falls back to the part of your email before `@` |
 | current gauge | `rate_limits.five_hour` | 5-hour session usage |
 | weekly gauge | `rate_limits.seven_day` | weekly usage |
 

@@ -45,7 +45,7 @@ bash claude-statusline/install.sh
 | 📁 작업경로(초록)+`(branch*)` | basename + `git` | `*` = uncommitted 변경 |
 | 📝 컨텍스트 | `context_window.used_percentage` + `current_usage` | `11.7% · 117.4k tokens` |
 | ● effort | `effort.level` | effort 없으면 미표시 |
-| 👤 계정 | `~/.claude.json` 의 `oauthAccount.displayName` | stdin JSON엔 없음 → 파일에서 읽음. 없으면 이메일 앞부분 |
+| 👤 계정 | `~/.claude.json`(`CLAUDE_CONFIG_DIR` 설정 시 그 폴더의 `.claude.json`)의 `oauthAccount.displayName` | stdin JSON엔 없음 → 파일에서 읽음. 없으면 이메일 앞부분 |
 | current 게이지 | `rate_limits.five_hour` | 5시간 세션 사용량 |
 | weekly 게이지 | `rate_limits.seven_day` | 주간 사용량 |
 
